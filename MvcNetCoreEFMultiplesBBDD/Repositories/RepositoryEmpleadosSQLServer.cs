@@ -54,6 +54,7 @@ namespace MvcNetCoreEFMultiplesBBDD.Repositories
                             select datos;
             return await consulta.FirstOrDefaultAsync();
         }
+        //COMENTARIO PARA PUSH
 
         public async Task CreateEmpleadoAsync(string apellido, string oficio, int salario, int direccion, int comision, int ndept)
         {
