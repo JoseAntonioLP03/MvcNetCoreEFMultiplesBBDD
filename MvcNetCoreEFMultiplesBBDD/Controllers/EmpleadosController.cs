@@ -5,9 +5,10 @@ namespace MvcNetCoreEFMultiplesBBDD.Controllers
 {
     public class EmpleadosController : Controller
     {
-        private RepositoryEmpleado repo;
+        private IRepositoryEmpleados repo;
+        
 
-        public EmpleadosController(RepositoryEmpleado repo)
+        public EmpleadosController(IRepositoryEmpleados repo)
         {
             this.repo = repo;
         }
@@ -20,6 +21,16 @@ namespace MvcNetCoreEFMultiplesBBDD.Controllers
         {
             EmpleadosModel emp = await this.repo.GetEmpleadoDetailsAsync(id);
             return View(emp);
+        }
+        public async Task<IActionResult> Create()
+        {
+            return View();
+        }
+        [HttpPost]
+        public async Task<IActionResult> Create (Empleado e)
+        {
+            await this.repo.CreateEmpleadoAsync(e.Apellido,e.Oficio,e.Salario,e.Direccion,e.Comision,e.NDept);
+            return RedirectToAction("Index");
         }
     }
 }

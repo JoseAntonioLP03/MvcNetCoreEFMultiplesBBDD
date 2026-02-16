@@ -9,5 +9,6 @@ namespace MvcNetCoreEFMultiplesBBDD.Data
         public EmpleadosContext(DbContextOptions<EmpleadosContext> options) : base(options) { }
 
         public DbSet<EmpleadosModel> Empleados { get; set; }
+        public DbSet<MvcNetCoreEFMultiplesBBDD.Models.Empleado> Empleado { get; set; } = default!;
     }
 }
